@@ -1080,6 +1080,16 @@ class StudioGuiMatrix : public QObject {
     QVERIFY2(src.contains("\"--config\", \"-\""),
              "curl --config - not used for stdin header injection");
   }
+
+  void test_z01_adas_demo_tab_wired() {
+    // One variant box and two run buttons per region tab, fed by the catalogue and the runner.
+    QVERIFY2(sourceContains("adasVariant_"), "variant box missing");
+    QVERIFY2(sourceContains("adasRunL5_") && sourceContains("adasRunManual_"), "run buttons missing");
+    QVERIFY2(sourceContains("studio::testplans::adas::variantsFor"), "tab not fed by the variant catalogue");
+    QVERIFY2(sourceContains("studio::testplans::adas::runScenario"), "runner not called");
+    QVERIFY2(sourceContains("Record a video"), "record box missing");
+    QVERIFY2(sourceContains("adoptHero"), "manual mode does not hand the hero to Studio's controls");
+  }
 };
 
 void runGuiMatrixTests(int argc, char **argv, int &exit_code) {

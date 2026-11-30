@@ -45,7 +45,7 @@ endif ()
 # is the source of truth - bump in lockstep with the matching CHANGELOG.md
 # entry sitting next to this file.
 # -----------------------------------------------------------------------------
-set (CARLA_STUDIO_VERSION "1.3.0")
+set (CARLA_STUDIO_VERSION "1.7.0")
 
 if (NOT COMMAND carla_message)
   function (carla_message msg)
@@ -137,6 +137,8 @@ carla_message ("CARLA Building CarlaStudio application (top-layer app module)")
 add_library (
   carla-studio-core STATIC
   ${CMAKE_CURRENT_SOURCE_DIR}/core/studio_app_context.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/testplans/test_plans.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/testplans/adas_scenarios.cpp
 )
 
 target_include_directories (
@@ -366,6 +368,8 @@ target_sources (carla-studio PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/core/stop_cli.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/core/maps_cli.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/interfaces/sensor_cli.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/interfaces/adas_cli.cpp
+  ${CMAKE_CURRENT_SOURCE_DIR}/testplans/adas_runner.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/interfaces/actuate_cli.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/core/healthcheck_cli.cpp
   ${CMAKE_CURRENT_SOURCE_DIR}/core/cosim_cli.cpp
